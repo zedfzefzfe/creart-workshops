@@ -1242,7 +1242,12 @@ function updateNotes(notes){
   return saved.then(function (ok) {
     if (!ok || !window._crm) return false;
     return window._crm.rpc('set_form_answers', { p_id: leadId, p_notes: notes })
-      .then(function (res) { if (res.error) { console.warn('CRM form answers', res.error); return false; } return true; });
+      .then(function (res) {
+        if (res.error) { console.warn('CRM form answers', res.error); return false; }
+        // The function answers false when it could not update the lead (then the final step saves
+        // a complete lead instead, so the answers are never lost). Older version: no answer = ok.
+        return res.data !== false;
+      });
   }).catch(function (err) { console.warn('CRM form answers', err); return false; });
 }
 function goNext1(){
