@@ -679,14 +679,14 @@ footer.site{background:var(--ink);border-top:1px solid var(--line);padding-block
         <small data-i18n="bk.priceS">matériel, livre &amp; attestation inclus… tout vous attend sur place</small>
         <span class="bk-orn" aria-hidden="true">✦</span>
       </div>
-      <form id="regForm" novalidate>
+      <form id="regForm" novalidate autocomplete="off">
         <div class="f-prog" aria-hidden="true"><span><span data-i18n="step.w">Étape</span> <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
         <div class="fstep" data-step="1">
         <div class="row2">
-          <div class="field"><label class="sr" for="f-name" data-i18n="fm.name">Nom complet</label><input id="f-name" name="name" autocomplete="name" placeholder="Nom complet *" data-i18n-ph="ph.name" required><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label class="sr" for="f-phone" data-i18n="fm.phone">Téléphone / WhatsApp</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Téléphone / WhatsApp *" data-i18n-ph="ph.phone" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="f-cn" data-i18n="fm.name">Nom complet</label><input id="f-cn" name="cr_nm" autocomplete="off" autocorrect="off" data-form-type="other" data-lpignore="true" spellcheck="false" placeholder="Nom complet *" data-i18n-ph="ph.name" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="f-ct" data-i18n="fm.phone">Téléphone / WhatsApp</label><input id="f-ct" name="cr_tl" type="tel" inputmode="tel" autocomplete="off" data-form-type="other" data-lpignore="true" placeholder="Téléphone / WhatsApp *" data-i18n-ph="ph.phone" required><span class="msg" aria-live="polite"></span></div>
         </div>
-        <div class="field"><label class="sr" for="f-city" data-i18n="fm.city">Ville</label><input id="f-city" name="city" autocomplete="address-level2" placeholder="Ville *" data-i18n-ph="ph.city" required><span class="msg" aria-live="polite"></span></div>
+        <div class="field"><label class="sr" for="f-cv" data-i18n="fm.city">Ville</label><input id="f-cv" name="cr_vl" autocomplete="off" autocorrect="off" data-form-type="other" data-lpignore="true" spellcheck="false" placeholder="Ville *" data-i18n-ph="ph.city" required><span class="msg" aria-live="polite"></span></div>
           <button class="bk-btn" type="button" id="next1"><span data-i18n="fm.next">Continuer</span>
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
@@ -1199,14 +1199,14 @@ function showStep(n){
   form.querySelectorAll('.fstep').forEach(el => { el.hidden = Number(el.dataset.step) !== n; });
   document.getElementById('stepN').textContent = n;
   document.getElementById('stepFill').style.width = (n * 100 / LAST) + '%';
-  if (n === 3) document.getElementById('qPhone').textContent = form.phone.value.trim();
+  if (n === 3) document.getElementById('qPhone').textContent = form.cr_tl.value.trim();
   const first = form.querySelector('.fstep[data-step="' + n + '"] input, .fstep[data-step="' + n + '"] textarea');
   const top = form.getBoundingClientRect().top;
   if (top < 0 || top > window.innerHeight * 0.6) form.scrollIntoView({block:'start', behavior:'smooth'});
   if (first && n === LAST) setTimeout(() => first.focus({preventScroll:true}), 150);
 }
 function stepValues(){
-  return { name: form.name.value.trim(), phone: form.phone.value.trim(), city: form.city.value.trim(),
+  return { name: form.cr_nm.value.trim(), phone: form.cr_tl.value.trim(), city: form.cr_vl.value.trim(),
            q1: form.q1.value, qc: form.qc.value, q2: form.q2.value, exp: form.exp.value.trim() };
 }
 // Note shown in the CRM (always in French for the team). 🔥 = available + wants to book: call first.
@@ -1232,9 +1232,9 @@ function updateNotes(notes){
 }
 function goNext1(){
   const v = stepValues(); let ok = true;
-  if (v.name.length < 2){ setErr(form.name, t('err.name')); ok = false } else setErr(form.name);
-  if (v.phone.replace(/\D/g,'').length < 9){ setErr(form.phone, t('err.phone')); ok = false } else setErr(form.phone);
-  if (v.city.length < 2){ setErr(form.city, t('err.city')); ok = false } else setErr(form.city);
+  if (v.name.length < 2){ setErr(form.cr_nm, t('err.name')); ok = false } else setErr(form.cr_nm);
+  if (v.phone.replace(/\D/g,'').length < 9){ setErr(form.cr_tl, t('err.phone')); ok = false } else setErr(form.cr_tl);
+  if (v.city.length < 2){ setErr(form.cr_vl, t('err.city')); ok = false } else setErr(form.cr_vl);
   if (!ok){ const bad = form.querySelector('.err input'); if (bad) bad.focus(); return; }
   if (!leadId){   // save once; going back and forward never creates a second lead
     leadId = newLeadId();
@@ -1246,7 +1246,7 @@ function goNext1(){
   showStep(2);
 }
 document.getElementById('next1').addEventListener('click', goNext1);
-document.getElementById('editPhone').addEventListener('click', () => { showStep(1); setTimeout(() => { form.phone.focus(); form.phone.select(); }, 150); });
+document.getElementById('editPhone').addEventListener('click', () => { showStep(1); setTimeout(() => { form.cr_tl.focus(); form.cr_tl.select(); }, 150); });
 // "Contact souhaité" column in the CRM (Supabase function set_contact_pref; first answer is kept)
 function savePref(v){
   if (!saved || !leadId) return;
