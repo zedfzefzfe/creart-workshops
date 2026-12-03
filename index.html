@@ -1254,6 +1254,9 @@ form.addEventListener('submit', e => {
     finalId = newLeadId();
     return saveLeadToCRM(finalId, name, phone, city, notes);
   });
+  // Meta Pixel "Lead": fires as soon as the full form is completed, whatever happens to the email
+  // (it used to wait for EmailJS, so a failed or over-quota email meant Meta never saw the lead).
+  if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Atelier ' + CONFIG.supabase.atelier }); }
   // Send the booking by email (EmailJS) when keys are set; never blocks the thank-you screen
   const ej = CONFIG.emailjs;
   if (window.emailjs && ej.publicKey && ej.serviceId && ej.templateId) {
@@ -1266,9 +1269,7 @@ form.addEventListener('submit', e => {
         title: 'Atelier ' + CONFIG.supabase.atelier,   // objet de l'email : "Atelier Bougies Tanger 21 Nov"
         message: notes,
         language: LANG, date: new Date().toLocaleString('fr-FR', {timeZone: 'Africa/Casablanca'})
-      }, {publicKey: ej.publicKey}).then(function () {
-        if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Atelier ' + CONFIG.supabase.atelier }); }
-      }, function (err) { console.warn('EmailJS', err); });
+      }, {publicKey: ej.publicKey}).then(function () {}, function (err) { console.warn('EmailJS', err); });
     } catch (err) { console.warn('EmailJS', err); }
   }
   document.getElementById('t-name').textContent = name.split(' ')[0];
