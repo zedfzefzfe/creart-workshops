@@ -1158,6 +1158,16 @@ function whenSupabase(){ // the library loads async: wait up to ~8 s for it
     let n = 0; (function wait(){ if (window.supabase) res(true); else if (++n > 40) res(false); else setTimeout(wait, 200); })();
   });
 }
+// Meta click identifiers: _fbc / _fbp cookies set by the Pixel, and fbclid from the ad link.
+// When _fbc is missing but the page was opened from an ad (fbclid), build it the way Meta does.
+function metaClickIds(){
+  const cookie = function (n) { const m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+  let fbclid = '';
+  try { fbclid = new URLSearchParams(location.search).get('fbclid') || ''; } catch (e) {}
+  let fbc = cookie('_fbc');
+  if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+  return { fb_fbc: fbc || null, fb_fbp: cookie('_fbp') || null, fb_fbclid: fbclid || null };
+}
 function saveLeadToCRM(id, nom, telephone, ville, notes){
   const sb = CONFIG.supabase;
   if (!sb.url || !sb.anonKey || sb.url.indexOf('PASTE_') === 0) return Promise.resolve(false);
@@ -1167,12 +1177,17 @@ function saveLeadToCRM(id, nom, telephone, ville, notes){
     const row = { nom: nom, telephone: telephone, ville: ville, source: 'landing', atelier: sb.atelier, ville_atelier: sb.villeLabel };
     if (notes) row.notes = notes;   // réponses du formulaire, en tête de la note (l'équipe écrit en dessous)
     if (id) row.id = id;
+    // Identifiants Meta du clic sur la pub : le CRM les renvoie à Meta (Conversions API) quand la
+    // cliente paie l'acompte, pour relier la réservation à la bonne pub.
+    const ids = metaClickIds();
+    Object.keys(ids).forEach(function (k) { if (ids[k]) row[k] = ids[k]; });
+    // Colonnes optionnelles : si l'une n'existe pas encore dans Supabase, on réessaie sans elles.
+    // Aucun lead n'est perdu.
+    const OPTIONAL = ['ville_atelier', 'fb_fbc', 'fb_fbp', 'fb_fbclid'];
     return window._crm.from('leads').insert(row).then(function (res) {
       if (!res.error) return true;
-      // Si la colonne "ville_atelier" n'existe pas encore dans Supabase, on réessaie sans elle
-      // (la ville reste de toute façon lisible dans la colonne "atelier"). Aucun lead n'est perdu.
-      if (row.ville_atelier !== undefined) {
-        const r2 = Object.assign({}, row); delete r2.ville_atelier;
+      if (OPTIONAL.some(function (k) { return row[k] !== undefined; })) {
+        const r2 = Object.assign({}, row); OPTIONAL.forEach(function (k) { delete r2[k]; });
         return window._crm.from('leads').insert(r2)
           .then(function (res2) { if (res2.error) { console.warn('CRM', res2.error); return false; } return true; });
       }
