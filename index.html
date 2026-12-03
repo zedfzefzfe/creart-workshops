@@ -353,6 +353,8 @@ section{padding-block:72px}
 @media (prefers-reduced-motion:reduce){.fstep{animation:none}.f-track i{transition:none}}
 .f-back{display:block;margin:14px auto 0;padding:8px 12px;background:none;border:0;color:var(--wax-muted);font:500 14px/1 var(--f-body);cursor:pointer}
 .f-back:hover{color:var(--wax-ink)}
+.q-phone{display:block;margin-top:6px;font:600 19px/1.3 var(--f-body);letter-spacing:.04em;color:var(--flame-deep);direction:ltr;unicode-bidi:isolate}
+.f-edit{display:block;margin:2px auto 0;padding:6px 10px;background:none;border:0;color:var(--flame-deep);font:600 14px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .row2{display:grid;gap:0 14px}
 @media (min-width:600px){.row2{grid-template-columns:1fr 1fr}}
 .bk-btn{margin-top:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--wax-ink);color:var(--wax);display:inline-flex;align-items:center;justify-content:center;gap:12px;font:600 13px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s}
@@ -678,7 +680,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line);padding-block
         <span class="bk-orn" aria-hidden="true">✦</span>
       </div>
       <form id="regForm" novalidate>
-        <div class="f-prog" aria-hidden="true"><span><span data-i18n="step.w">Étape</span> <b id="stepN">1</b> / 4</span><i class="f-track"><i id="stepFill"></i></i></div>
+        <div class="f-prog" aria-hidden="true"><span><span data-i18n="step.w">Étape</span> <b id="stepN">1</b> / 5</span><i class="f-track"><i id="stepFill"></i></i></div>
         <div class="fstep" data-step="1">
         <div class="row2">
           <div class="field"><label class="sr" for="f-name" data-i18n="fm.name">Nom complet</label><input id="f-name" name="name" autocomplete="name" placeholder="Nom complet *" data-i18n-ph="ph.name" required><span class="msg" aria-live="polite"></span></div>
@@ -700,6 +702,18 @@ footer.site{background:var(--ink);border-top:1px solid var(--line);padding-block
         </div>
         <div class="fstep" data-step="3" hidden>
         <fieldset class="field q">
+          <legend><span data-i18n="qc.l">Êtes-vous joignable sur ce numéro ?</span> <bdi class="q-phone" id="qPhone"></bdi></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="qc" value="Appel normal"><span data-i18n="qc.call">Oui, par appel</span></label>
+            <label class="opt"><input type="radio" name="qc" value="WhatsApp"><span data-i18n="qc.wa">Oui, sur WhatsApp</span></label>
+            <label class="opt"><input type="radio" name="qc" value="Appel + WhatsApp"><span data-i18n="qc.both">Les deux</span></label>
+          </div><span class="msg" aria-live="polite"></span>
+        </fieldset>
+          <button type="button" class="f-edit" id="editPhone" data-i18n="qc.edit">Modifier le numéro</button>
+          <button type="button" class="f-back" data-i18n="fm.back">← Retour</button>
+        </div>
+        <div class="fstep" data-step="4" hidden>
+        <fieldset class="field q">
           <legend data-i18n="q.prix">L'atelier est en présentiel à Casablanca, 1 000 DH. Ça vous convient ?</legend>
           <div class="opts">
             <label class="opt"><input type="radio" name="q2" value="reserver"><span data-i18n="q2.yes">Oui, je veux réserver ma place</span></label>
@@ -708,7 +722,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line);padding-block
         </fieldset>
           <button type="button" class="f-back" data-i18n="fm.back">← Retour</button>
         </div>
-        <div class="fstep" data-step="4" hidden>
+        <div class="fstep" data-step="5" hidden>
         <div class="field q"><label class="q-l" for="f-exp" data-i18n="q3.l">Avez-vous déjà fabriqué des bougies ? Dites-nous ce que vous aimeriez apprendre.</label><textarea id="f-exp" name="exp" rows="3" placeholder="Ex. : jamais, j'aimerais apprendre les bougies fleurs pour les offrir…" data-i18n-ph="ph.q3" required></textarea><span class="msg" aria-live="polite"></span></div>
         <button class="bk-btn" type="submit"><span data-i18n="fm.submit">Réserver ma place</span>
           <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -830,6 +844,7 @@ fr:{
  "fm.msg":"Message ou question <small>(facultatif)</small>","fm.msgP":"Une question sur l'atelier, un besoin particulier…",
  "q1.yes":"Oui, je serai là","q1.no":"Non, pas à cette date","q2.yes":"Oui, je veux réserver ma place","q2.info":"J'aimerais plus d'informations","q3.l":"Avez-vous déjà fabriqué des bougies ? Dites-nous ce que vous aimeriez apprendre.","ph.q3":"Ex. : jamais, j'aimerais apprendre les bougies fleurs pour les offrir…","err.pick":"Choisissez une réponse.","err.q3":"Répondez en quelques mots.","wa.q1":"Disponible à la date","wa.q2":"Tarif 1000 DH","wa.q3":"Expérience / envies","wa.yes":"Oui","wa.no":"Non","wa.book":"Oui, je réserve","wa.info":"Plus d'informations",
  "step.w":"Étape","fm.next":"Continuer","fm.back":"← Retour",
+ "qc.l":"Êtes-vous joignable sur ce numéro ?","qc.call":"Oui, par appel","qc.wa":"Oui, sur WhatsApp","qc.both":"Les deux","qc.edit":"Modifier le numéro","wa.qc":"Joignable",
  "fm.submit":"Réserver ma place","fm.fine":"Places limitées · Réservation confirmée avec un acompte de 200 DH",
  "err.name":"Indiquez votre nom complet.","err.phone":"Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.","err.city":"Indiquez votre ville.",
  "ty.merci":"Merci","ty.bang":" !","ty.p":"Dernière étape : envoyez votre demande sur WhatsApp. Nous vous recontactons très vite pour confirmer votre place.",
@@ -883,6 +898,7 @@ ar:{
  "fm.msg":"رسالة أو سؤال <small>(اختياري)</small>","fm.msgP":"سؤال عن الورشة، أو طلب خاص…",
  "q1.yes":"نعم، سأكون حاضرة","q1.no":"لا، ليس في هذا التاريخ","q2.yes":"نعم، أريد حجز مكاني","q2.info":"أودّ معرفة المزيد من المعلومات","q3.l":"هل سبق لكِ أن صنعتِ الشموع؟ أخبرينا بما تودّين تعلّمه.","ph.q3":"مثال: لا، أودّ تعلّم شموع الورود لأهديها…","err.pick":"المرجو اختيار جواب.","err.q3":"أجيبي ببضع كلمات.","wa.q1":"متاحة في التاريخ","wa.q2":"الثمن 1000 درهم","wa.q3":"التجربة / ما أودّ تعلّمه","wa.yes":"نعم","wa.no":"لا","wa.book":"نعم، أريد الحجز","wa.info":"أريد معلومات أكثر",
  "step.w":"الخطوة","fm.next":"متابعة","fm.back":"→ رجوع",
+ "qc.l":"هل يمكننا التواصل معكِ على هذا الرقم؟","qc.call":"نعم، عبر مكالمة","qc.wa":"نعم، عبر واتساب","qc.both":"الاثنان معاً","qc.edit":"تعديل الرقم","wa.qc":"التواصل",
  "fm.submit":"أحجز مكاني","fm.fine":"مقاعد محدودة · يُؤكَّد الحجز بتسبيق 200 درهم",
  "err.name":"المرجو إدخال اسمكِ الكامل.","err.phone":"المرجو إدخال رقم هاتف صحيح، مثلًا 06 12 34 56 78.","err.city":"المرجو إدخال مدينتكِ.",
  "ty.merci":"شكرًا","ty.bang":"!","ty.p":"الخطوة الأخيرة: أرسلي طلبكِ عبر واتساب. سنتواصل معكِ قريبًا لتأكيد مكانكِ.",
@@ -936,6 +952,7 @@ en:{
  "fm.msg":"Message or question <small>(optional)</small>","fm.msgP":"A question about the workshop, a special need…",
  "q1.yes":"Yes, I'll be there","q1.no":"No, not on that date","q2.yes":"Yes, I want to book my spot","q2.info":"I'd like more information","q3.l":"Have you made candles before? Tell us what you'd like to learn.","ph.q3":"e.g. Never, I'd love to learn flower candles to give as gifts…","err.pick":"Please choose an answer.","err.q3":"Please answer in a few words.","wa.q1":"Available on the date","wa.q2":"Price 1000 MAD","wa.q3":"Experience / wishes","wa.yes":"Yes","wa.no":"No","wa.book":"Yes, I'm booking","wa.info":"More information",
  "step.w":"Step","fm.next":"Continue","fm.back":"← Back",
+ "qc.l":"Can we reach you on this number?","qc.call":"Yes, by phone call","qc.wa":"Yes, on WhatsApp","qc.both":"Both","qc.edit":"Change the number","wa.qc":"Reachable",
  "fm.submit":"Book my spot","fm.fine":"Limited spots · Booking confirmed with a 200 MAD deposit",
  "err.name":"Please enter your full name.","err.phone":"Please enter a valid phone number, e.g. 06 12 34 56 78.","err.city":"Please enter your city.",
  "ty.merci":"Thank you","ty.bang":"!","ty.p":"Last step: send your request on WhatsApp. We will get back to you shortly to confirm your spot.",
@@ -1175,29 +1192,34 @@ function setErr(input, msg){
 // Step 1 (name, phone, city) saves the lead right away, with a note starting "⏸" (form not finished).
 // Each answer then updates that note (Supabase function set_form_answers); the last step writes the
 // full answers. So a lead who quits halfway is never lost. The Meta "Lead" event fires only at the end.
-let step = 1, leadId = null, saved = null;
+let step = 1, leadId = null, saved = null, savedPhone = '';
+const LAST = 5;   // number of steps
 function showStep(n){
   step = n;
   form.querySelectorAll('.fstep').forEach(el => { el.hidden = Number(el.dataset.step) !== n; });
   document.getElementById('stepN').textContent = n;
-  document.getElementById('stepFill').style.width = (n * 25) + '%';
+  document.getElementById('stepFill').style.width = (n * 100 / LAST) + '%';
+  if (n === 3) document.getElementById('qPhone').textContent = form.phone.value.trim();
   const first = form.querySelector('.fstep[data-step="' + n + '"] input, .fstep[data-step="' + n + '"] textarea');
   const top = form.getBoundingClientRect().top;
   if (top < 0 || top > window.innerHeight * 0.6) form.scrollIntoView({block:'start', behavior:'smooth'});
-  if (first && n === 4) setTimeout(() => first.focus({preventScroll:true}), 150);
+  if (first && n === LAST) setTimeout(() => first.focus({preventScroll:true}), 150);
 }
 function stepValues(){
   return { name: form.name.value.trim(), phone: form.phone.value.trim(), city: form.city.value.trim(),
-           q1: form.q1.value, q2: form.q2.value, exp: form.exp.value.trim() };
+           q1: form.q1.value, qc: form.qc.value, q2: form.q2.value, exp: form.exp.value.trim() };
 }
 // Note shown in the CRM (always in French for the team). 🔥 = available + wants to book: call first.
 function buildNotes(v, done, stepNo){
   const parts = [];
   if (v.q1) parts.push('📋 Dispo ' + (CONFIG.supabase.noteDate || '') + ' : ' + (v.q1 === 'oui' ? 'Oui' : 'Non'));
+  if (v.qc) parts.push('📞 ' + v.qc);
   if (v.q2) parts.push('1000 DH : ' + (v.q2 === 'reserver' ? 'Oui, je réserve' : "Veut plus d'infos"));
-  if (!done) return '⏸ Formulaire incomplet (étape ' + (stepNo || step) + '/4)' + (parts.length ? ' · ' + parts.join(' · ') : '');
+  // Number corrected after step 1: the saved lead keeps the first number, so the right one goes in the note
+  const fix = savedPhone && v.phone.replace(/\D/g,'') !== savedPhone.replace(/\D/g,'') ? '\n📱 Numéro corrigé : ' + v.phone : '';
+  if (!done) return '⏸ Formulaire incomplet (étape ' + (stepNo || step) + '/' + LAST + ')' + (parts.length ? ' · ' + parts.join(' · ') : '') + fix;
   const hot = v.q1 === 'oui' && v.q2 === 'reserver';
-  return (hot ? '🔥 ' : '') + parts.join(' · ') + '\n✍️ ' + v.exp;
+  return (hot ? '🔥 ' : '') + parts.join(' · ') + fix + '\n✍️ ' + v.exp;
 }
 // Updates the note of the lead saved at step 1. Resolves to true when it worked.
 function updateNotes(notes){
@@ -1216,32 +1238,47 @@ function goNext1(){
   if (!ok){ const bad = form.querySelector('.err input'); if (bad) bad.focus(); return; }
   if (!leadId){   // save once; going back and forward never creates a second lead
     leadId = newLeadId();
+    savedPhone = v.phone;
     saved = saveLeadToCRM(leadId, v.name, v.phone, v.city, buildNotes(v, false, 2));
+  } else if (v.phone !== savedPhone) {
+    updateNotes(buildNotes(v, false, 2));   // corrected number goes into the note
   }
   showStep(2);
 }
 document.getElementById('next1').addEventListener('click', goNext1);
+document.getElementById('editPhone').addEventListener('click', () => { showStep(1); setTimeout(() => { form.phone.focus(); form.phone.select(); }, 150); });
+// "Contact souhaité" column in the CRM (Supabase function set_contact_pref; first answer is kept)
+function savePref(v){
+  if (!saved || !leadId) return;
+  saved.then(function (ok) {
+    if (!ok || !window._crm) return;
+    return window._crm.rpc('set_contact_pref', { p_id: leadId, p_pref: v })
+      .then(function (res) { if (res.error) console.warn('CRM contact_pref', res.error); });
+  }).catch(function (err) { console.warn('CRM contact_pref', err); });
+}
 form.querySelectorAll('.f-back').forEach(b => b.addEventListener('click', () => showStep(Math.max(1, step - 1))));
 // One tap on an answer moves to the next step ('click', not 'change': re-tapping the answer
 // already chosen after "Retour" must move on too)
 form.addEventListener('click', e => {
   if (!e.target.matches || !e.target.matches('input[type=radio]')) return;
-  const n = e.target.name; if (n !== 'q1' && n !== 'q2') return;
-  const next = n === 'q1' ? 3 : 4;
+  const n = e.target.name; const NEXT = { q1: 3, qc: 4, q2: 5 }; if (!NEXT[n]) return;
+  const next = NEXT[n];
+  if (n === 'qc') savePref(e.target.value);
   updateNotes(buildNotes(stepValues(), false, next));
   setTimeout(() => { if (step === next - 1) showStep(next); }, 260);
 });
 form.addEventListener('submit', e => {
   e.preventDefault();
   if (step === 1) return goNext1();     // Enter key on step 1 = "Continuer"
-  if (step !== 4) return;
+  if (step !== LAST) return;
   const v = stepValues();
   if (!v.q1){ showStep(2); return setErr(form.querySelector('input[name=q1]'), t('err.pick')); }
-  if (!v.q2){ showStep(3); return setErr(form.querySelector('input[name=q2]'), t('err.pick')); }
+  if (!v.qc){ showStep(3); return setErr(form.querySelector('input[name=qc]'), t('err.pick')); }
+  if (!v.q2){ showStep(4); return setErr(form.querySelector('input[name=q2]'), t('err.pick')); }
   if (!v.exp){ setErr(form.exp, t('err.q3')); form.exp.focus(); return; } else setErr(form.exp);
   const name = v.name, phone = v.phone, city = v.city, exp = v.exp;
   const notes = buildNotes(v, true);
-  const answers = t('wa.q1') + ' : ' + (v.q1 === 'oui' ? t('wa.yes') : t('wa.no')) + '\n' + t('wa.q2') + ' : ' + (v.q2 === 'reserver' ? t('wa.book') : t('wa.info')) + '\n' + t('wa.q3') + ' : ' + exp;
+  const answers = t('wa.q1') + ' : ' + (v.q1 === 'oui' ? t('wa.yes') : t('wa.no')) + '\n' + t('wa.qc') + ' : ' + t({'Appel normal':'qc.call','WhatsApp':'qc.wa','Appel + WhatsApp':'qc.both'}[v.qc] || 'qc.both') + '\n' + t('wa.q2') + ' : ' + (v.q2 === 'reserver' ? t('wa.book') : t('wa.info')) + '\n' + t('wa.q3') + ' : ' + exp;
   let text = t('wa.msg') + "\n\n"
     + t('wa.name') + " : " + name + "\n" + t('wa.phone') + " : " + phone + "\n" + t('wa.city') + " : " + city;
   text += "\n" + answers;
