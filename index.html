@@ -378,20 +378,6 @@ section{padding-block:72px}
 @keyframes fiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fi-list li.hot .fi-ico::after,.bk.shown .fi-list li{animation:none}}
 .thanks{text-align:center;padding-block:10px;color:var(--wax-ink)}
-.pref{margin:auto;border:0;padding:0;background:transparent;width:calc(100% - 32px);max-width:440px}
-.pref::backdrop{background:rgba(18,14,11,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.pref-in{outline:none;position:relative;background:#fbf7f0;color:var(--wax-ink);border:1px solid var(--line-wax);padding:38px 22px 24px;text-align:center;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.pref-q{margin:0 0 22px;font:400 clamp(22px,5vw,26px)/1.3 var(--f-display)}
-.pref-opts{display:grid;gap:10px}
-.pref-p{margin:-8px 0 22px;font-size:16px;line-height:1.5;color:var(--wax-muted)}
-.pref-opts .pref-save{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--flame);color:#1a0f08;font:600 15px/1 var(--f-body);text-decoration:none}
-.pref-opts .pref-save:hover{background:#f0935c}
-.pref-opts .pref-save:focus-visible{outline:2px solid var(--flame-deep);outline-offset:3px}
-.pref-opts button{min-height:52px;border:1px solid rgba(43,32,25,.22);border-radius:999px;background:#fff;color:var(--wax-ink);font:600 15px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.pref-opts button:hover{background:var(--wax-ink);color:var(--wax);border-color:var(--wax-ink)}
-.pref-opts button:focus-visible,.pref-x:focus-visible{outline:2px solid var(--flame-deep);outline-offset:3px}
-.pref-x{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:var(--wax-muted);cursor:pointer}
-[dir="rtl"] .pref-x{right:auto;left:8px}
 .thanks .big{font:300 clamp(34px,6vw,46px)/1.1 var(--f-display);margin-top:16px}
 .thanks p{color:var(--wax-muted);margin:12px auto 0;max-width:40ch}
 .thanks .btn{margin-top:26px}
@@ -749,23 +735,6 @@ footer.site{background:var(--ink);border-top:1px solid var(--line);padding-block
         <p class="wa-num"><span data-i18n="ty.or">Ou écrivez-nous au</span> <bdi class="wa-display"></bdi></p>
       </div>
 
-      <!-- Contact preference pop-up (after submit). data-pref = value saved in the CRM (contact_pref) -->
-      <dialog class="pref" id="prefModal" aria-labelledby="prefQ">
-        <div class="pref-in" tabindex="-1" autofocus>
-          <button class="pref-x" type="button" aria-label="Fermer" data-i18n-aria="pref.close">×</button>
-          <div class="pref-s1">
-          <p class="pref-q" id="prefQ" data-i18n="pref.q">Comment préférez-vous être contactée pour confirmer ? 🌸</p>
-          <div class="pref-opts">
-            <button type="button" data-pref="Appel maintenant" data-i18n="pref.now">Appel maintenant</button>
-            <button type="button" data-pref="Appel ce soir" data-i18n="pref.eve">Appel ce soir</button>
-            <button type="button" data-pref="Appel demain matin" data-i18n="pref.morn">Appel demain matin</button>
-            <button type="button" data-pref="WhatsApp" data-i18n="pref.wa">WhatsApp</button>
-          </div>
-          </div>
-          <!-- contact-preference step 2 removed: leads now go straight to the welcome video -->
-          <span id="prefName" hidden></span>
-        </div>
-      </dialog>
         </div>
       </div>
       <aside class="bk-aside">
@@ -1194,33 +1163,6 @@ function saveLeadToCRM(id, nom, telephone, ville, notes){
     });
   }).catch(function (err) { console.warn('CRM', err); return false; });
 }
-// Sets contact_pref on the lead just saved (Supabase function set_contact_pref). Waits for the insert;
-// does nothing if it failed. A failed update is only logged: the saved lead stays as it is.
-function saveContactPref(saved, id, pref){
-  saved.then(function (ok) {
-    if (typeof id === 'function') id = id();
-    if (!ok || !id) return;
-    return window._crm.rpc('set_contact_pref', { p_id: id, p_pref: pref })
-      .then(function (res) { if (res.error) console.warn('CRM contact_pref', res.error); });
-  }).catch(function (err) { console.warn('CRM contact_pref', err); });
-}
-// Contact-preference pop-up, shown once the booking is sent. Choosing, closing or ignoring it
-// all lead to the normal thank-you message.
-function askContactPref(id, saved, firstName){
-  const dlg = document.getElementById('prefModal');
-  const _pn = document.getElementById('prefName'); if (_pn) _pn.textContent = firstName;
-  const thanks = () => { document.getElementById('thanks').hidden = false; playWelcome(); };
-  if (!dlg || typeof dlg.showModal !== 'function') return thanks();
-  dlg.querySelectorAll('[data-pref]').forEach(b => { b.onclick = () => {
-    saveContactPref(saved, id, b.dataset.pref);
-    thanks();                       // straight to the thank-you + welcome video (plays with sound: we're inside the tap)
-    try { dlg.close(); } catch(e){}
-  }; });
-  dlg.querySelector('.pref-x').onclick = () => dlg.close();
-  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };   // click outside the card
-  dlg.addEventListener('close', thanks, { once: true });     // also Esc / back
-  try { dlg.showModal(); } catch (err) { thanks(); }
-}
 
 // Form
 const form = document.getElementById('regForm');
@@ -1331,8 +1273,11 @@ form.addEventListener('submit', e => {
   }
   document.getElementById('t-name').textContent = name.split(' ')[0];
   form.hidden = true;
-  // contact preference waits for the final save so it lands on the right lead
-  askContactPref(() => finalId, finalSaved, name.split(' ')[0]);
+  // Straight to the thank-you screen + Houda's welcome video. Called inside the submit tap,
+  // so the browser lets the video play with sound.
+  finalSaved.catch(function(){});
+  document.getElementById('thanks').hidden = false;
+  playWelcome();
 });
 
 // Welcome video on the thank-you screen. Loads ONLY when #thanks is shown (never on first page load),
